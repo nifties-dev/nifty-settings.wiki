@@ -1,0 +1,1 @@
+When building software application it is a common practice to design it in such a way, that many aspects of its behavior can be changed by various inputs such as program parameters, OS environment variables, system properties as well as configuration provided in various files or even databases. 
