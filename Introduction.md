@@ -4,7 +4,7 @@ In some cases, however, such an approach might not be viable. For example, for h
 
 Another case is for large applications having huge user base and constantly going through lots of changes - you might be unable to afford changing functionality willy-nilly, but rather have to take more careful or even scientific approach - rolling out every change incrementally, doing A/B testing, gathering statistics and doing in-depth analysis of the impact etc. In such a scenario again it could be more practical to make your program contain both versions of the code - before and after the change, and then enable the new functionality gradually based on which user is triggering it or utilizing some probability or whatever:
 ```
-if (functionalityEnabledForThisUser) {
+if (functionalityEnabledNowForThisUser) {
     newImplementation();
 } else {
     oldImplementation();
