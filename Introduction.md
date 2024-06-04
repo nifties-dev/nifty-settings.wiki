@@ -13,9 +13,21 @@ if (functionalityEnabledForThisUser) {
 Again - there is a need for configuration, that can be changed on-fly continuously and that does not require writing a lots of boilerplate code to achieve this.
 
 In Java there is actually a built-in technology for doing just that - Java Management Extensions (JMX). It allows you to expose various properties of objects and also to call setters on them. Trouble is, it is scoped to a single application runtime. If you have a cluster of peer application instances, it is up to you to keep track of them and invoke setters on every instance. So, JMX essentially requires a push model to be implemented.
-
-Arguably, for large clusters pull model seems more natural and easier to implement - every instance of your application upon startup would connect to some central configuration service and ask for its configuration. For getting configuration changes it would either do regular polling or establish a two way communication, that's irrelevant, but anyway, you don't need an orchestrator keeping track of all the instances, if the initial action comes from the configuration client - your application.
-
+```mermaid
+flowchart LR
+    SRC[Configuration]
+    SRC -->|Push| A(Instance 1)
+    SRC -->|Push| B(Instance 2)
+    SRC -->|Push| C(Instance 3)
+```
+Arguably, for large clusters pull model seems to be more strait-forward, relieable and easier to implement - every instance of your application upon startup would connect to some central configuration service and ask for its configuration. For getting configuration changes it would either do regular polling or establish a two way communication, that's irrelevant, but anyway, you don't need an orchestrator keeping track of all the instances, if the initial action comes from the configuration client - your application.
+```mermaid
+flowchart LR
+    SRC[Configuration]
+    A(Instance 1) -->|Pull & Subscribe| SRC
+    B(Instance 2) -->|Pull & Subscribe| SRC
+    C(Instance 3) -->|Pull & Subscribe| SRC
+```
 NiftySettings is a library (or, potentially, a collection of libraries) that aims at providing a convenient way to configure your application. If it ever will get this far, it could also integrate seamlessly with existing technologies such as JMX, Spring Framework / Spring Boot. It could support delivering configuration settings from various sources, such as Git repositories, databases or other storages.
 
 A note on the naming - word "configuration" is used quite a lot in different contexts. In Java world, where Spring Framework is very popular, it will often refer to Spring Context Configuration (which is the way your Spring beans are created and wired up with each other). Term "property" again is used in many different scenarios (say, _java.util.Properties_., Spring Boot's _application.properties_ etc). It seems on other hand, that word "settings" is quite uncommon and at the same time describes perfectly configuration properties, that could be "lighter", could be changed on-fly, without destroying and recreating all the objects.
