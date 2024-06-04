@@ -20,7 +20,7 @@ flowchart LR
     SRC -->|Push| B(Instance 2)
     SRC -->|Push| C(Instance 3)
 ```
-Arguably, for large clusters pull model seems to be more strait-forward, relieable and easier to implement - every instance of your application upon startup would connect to some central configuration service and ask for its configuration. For getting configuration changes it would either do regular polling or establish a two way communication, that's irrelevant, but anyway, you don't need an orchestrator keeping track of all the instances, if the initial action comes from the configuration client - your application.
+Arguably, for large clusters pull model seems to be more straight-forward, reliable and easier to implement - every instance of your application upon startup would connect to some central configuration service and ask for its configuration. For getting configuration changes it would either do regular polling or establish a two way communication, that's irrelevant, but anyway, you don't need an orchestrator keeping track of all the instances, if the initial action comes from the configuration client - your application.
 ```mermaid
 flowchart LR
     SRC[Configuration]
