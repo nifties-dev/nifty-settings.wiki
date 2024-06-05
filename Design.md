@@ -1,5 +1,5 @@
 # Principles
 * Integrate rather then reimplement
 * Fail-fast
-* Open for extension and customization
+* Open-Closed
 * Convension over configuration
